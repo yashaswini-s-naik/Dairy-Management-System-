@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Full-Screen Layout */
+        html, body {
+            height: 100%;
+            width: 100%;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            background-color: #000;
+        }
+
+        /* Background Animation */
+        #dashboard {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            animation: changeBackground 10s infinite;
+            transition: background 0.3s ease-in-out;
+        }
+
+        /* Main Container */
+        #dashboard header {
+            text-align: center;
+            color: rgb(2, 2, 2);
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Dairy Management System Heading */
+        header h1 {
+            font-size: 48px;  /* Larger size for the main title */
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;  /* Add some space between the two headings */
+        }
+
+        /* Admin Dashboard Heading */
+        header h2 {
+            font-size: 28px;  /* Smaller size for the admin dashboard title */
+            font-weight: normal;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 20px;  /* Space between the heading and logout button */
+        }
+
+        /* Logout Button */
+        header button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #ff4c4c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        header button:hover {
+            background-color: #631f1f;
+        }
+
+        /* Main Content */
+        main {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 1;
+        }
+
+        main button {
+    width: 300px; /* Wider buttons */
+    height: 80px; /* Taller buttons */
+    background-color: #00eeff;
+    color: white;
+    border: 2px solid #00eeff;
+    font-size: 24px; /* Larger font size */
+    font-weight: bold;
+    border-radius: 20px; /* Slightly rounded corners */
+    cursor: pointer;
+    margin: 20px 0; /* Space between buttons */
+    text-transform: uppercase;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+main button:hover {
+    background-color: #0099cc;
+    border-color: #0099cc;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
+}
+
+
+        /* Background Animation */
+        @keyframes changeBackground {
+            0% {
+                background-image: url('bg1.jpg');
+            }
+            33% {
+                background-image: url('bg2.jpg');
+            }
+            66% {
+                background-image: url('bg3.jpg');
+            }
+            100% {
+                background-image: url('bg1.jpg');
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="dashboard">
+        <header>
+            <h1>Dairy Management System</h1>
+            <h2>Admin Dashboard</h2>
+            <button onclick="logout()">Logout</button>
+        </header>
+        <main>
+            <button onclick="registerNewUser()">Register New User</button>
+            <button onclick="viewUsers()">View Users</button>
+            <!--<button onclick="updateMilkPrice()">Update Milk Price</button>-->
+            <!-- Added new buttons for Milk Entry and Report -->
+            <button onclick="milkEntry()">Milk Entry</button>
+            <button onclick="viewReport()">Report</button>
+        </main>
+    </div>
+    <script src="adminDashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View User</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Fullscreen Layout */
+        html, body {
+            height: 100%;
+            width: 100%;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            position: relative;
+            background-color: #f4f4f4;
+        }
+
+        /* Background Container */
+        .background-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            animation: changeBackground 10s infinite;
+            transition: background 0.5s ease-in-out;
+        }
+
+        /* Main Container */
+        .container {
+            text-align: center;
+            color: white;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            max-width: 600px;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            overflow: auto;
+            max-height: 90vh;
+            width: 100%;
+        }
+
+        /* Back Button */
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: red;  /* Red background */
+    color: white;  /* White text */
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    padding: 12px 25px;
+    border-radius: 25px; /* Rounder corners */
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center; /* Center the text and icon */
+    justify-content: center; /* Center the text and icon */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3); /* Soft shadow */
+    transition: all 0.3s ease; /* Smooth transition for hover and active states */
+}
+
+/* Hover Effect for Back Button */
+.back-btn:hover {
+    background-color: darkred;  /* Darker red on hover */
+    transform: scale(1.05); /* Slightly scale the button */
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.4); /* Deeper shadow on hover */
+}
+
+/* Active Effect for Back Button */
+.back-btn:active {
+    background-color: #b30000; /* Even darker red on click */
+    transform: scale(0.98); /* Slight shrink effect on click */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); /* Lighter shadow when clicked */
+}
+
+/* Adding Icon to the Button */
+.back-btn::before {
+    content: "\2190"; /* Unicode for left arrow symbol */
+    font-size: 20px;
+    margin-right: 10px; /* Space between the icon and text */
+}
+
+/* Focus Effect (for accessibility) */
+.back-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5); /* White glow effect when focused */
+}
+
+        /* Centered Search Bar */
+        .search-container {
+            width: 100%;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .search-input {
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid #00eeff;
+            border-radius: 10px;
+            background-color: transparent;
+            color: #fff;
+            transition: all 0.3s ease;
+            width: 60%; /* Adjust width as needed */
+            margin-right: 10px; /* Space between the input and the search icon */
+            display: block;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #00ccff;
+            background-color: rgba(0, 0, 0, 0.7); /* Highlighted background */
+        }
+
+        .search-icon {
+            color: #00eeff;
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .search-icon:hover {
+            color: #520ddda9;
+        }
+
+        /* Quote Container */
+        .quote-container {
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 1.5;
+            text-align: center;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px 40px;
+            border-radius: 20px;
+            max-width: 80%;
+            margin: 20px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            text-transform: italic;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .quote-container:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        /* Background Animation */
+        @keyframes changeBackground {
+            0% {
+                background-image: url('bg1.jpg');
+            }
+            33% {
+                background-image: url('bg2.jpg');
+            }
+            66% {
+                background-image: url('bg3.jpg');
+            }
+            100% {
+                background-image: url('bg1.jpg');
+            }
+        }
+
+        /* User Details Styling */
+        .user-details {
+            text-align: left;
+            color: #fff;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            margin: 20px 0;
+        }
+
+        .user-details p {
+            margin: 10px 0;
+        }
+
+        .user-details strong {
+            color: #00ccff;
+        }
+
+        .edit-delete-btns {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .edit-btn, .delete-btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            background-color: #4CAF50; /* Green for edit */
+            color: white;
+        }
+
+        .edit-btn:hover {
+            background-color: #45a049;
+        }
+
+        .delete-btn {
+            background-color: red; /* Red for delete */
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background-color: #cc0000;
+        }
+        /* Main Container */
+.container {
+    text-align: center;
+    color: white;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    max-width: 600px;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    overflow: auto;
+    max-height: 90vh;
+    width: 100%;
+}
+
+/* Edit Profile Form */
+.edit-profile-form {
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    margin: 20px 0;
+    width: 100%;
+    max-width: 600px;
+}
+
+/* Label and Input fields for editing */
+.edit-profile-form label {
+    font-size: 16px;
+    color: #fff;
+    margin-top: 10px;
+    display: block;
+}
+
+.edit-profile-form input {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    margin-top: 5px;
+    border-radius: 10px;
+    border: 2px solid #00ccff;
+    background-color: transparent;
+    color: #fff;
+    transition: border-color 0.3s;
+}
+
+.edit-profile-form input:focus {
+    outline: none;
+    border-color: #00eeff;
+}
+
+/* Buttons for Save Changes */
+.save-changes-btn {
+    background-color: #00ccff;
+    color: white;
+    font-size: 18px;
+    padding: 12px 30px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: none;
+    margin-top: 20px;
+    transition: all 0.3s;
+}
+
+.save-changes-btn:hover {
+    background-color: #00eeff;
+}
+
+.save-changes-btn:active {
+    background-color: #0099cc;
+}
+
+
+/* Back Button */
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: red;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background-color: darkred;
+    transform: scale(1.05);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.4);
+}
+
+.back-btn:active {
+    background-color: #b30000;
+    transform: scale(0.98);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+    </style>
+</head>
+<body>
+
+    <div id="background" class="background-container"></div>
+
+    <div class="container">
+        <!-- Back Button -->
+        <button class="back-btn" onclick="window.location.href='adminDashboard.html'">Back</button>
+
+        <!-- Search Bar with Search Icon -->
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search by User ID">
+            <i id="searchBtn" class="fas fa-search search-icon"></i> <!-- Search icon -->
+        </div>
+
+        <div class="quote-container">
+            <h2>View User</h2>
+            <p class="quote">Search for a user by User ID.</p>
+        </div>
+
+        <!-- User Details Section -->
+        <div id="userDetails">
+            <!-- User details will appear here after search -->
+        </div>
+    </div>
+
+    <script>
+        // Handle Search Input
+      // Handle Search Input
+document.getElementById("searchBtn").addEventListener("click", function() {
+    const userId = document.getElementById("searchInput").value.trim();
+    if (userId === "") {
+        alert("Please enter a valid User ID.");
+        return;
+    }
+
+    console.log("Searching for User ID: ", userId);
+
+    fetch(`getUserDetails.php?userId=${userId}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const userDetails = data.user;
+                document.getElementById("userDetails").innerHTML = `
+                    <div class="user-details">
+                        <p><strong>Name:</strong> <span id="userName">${userDetails.name}</span></p>
+                        <p><strong>User ID:</strong> <span id="userId">${userDetails.userId}</span></p>
+                        <p><strong>Phone:</strong> <span id="userPhone">${userDetails.phone}</span></p>
+                        <p><strong>Address:</strong> <span id="userAddress">${userDetails.address}</span></p>
+                        <p><strong>Age:</strong> <span id="userAge">${userDetails.age}</span></p>
+                        <p><strong>Aadhaar Number:</strong> <span id="userAadhaar">${userDetails.aadhaar}</span></p>
+                    </div>
+                    <div class="edit-delete-btns">
+                        <button class="edit-btn" onclick="editProfile('${userDetails.userId}')">Edit Profile</button>
+                        <button class="delete-btn" onclick="deleteProfile('${userDetails.userId}')">Delete Profile</button>
+                    </div>
+                `;
+            } else {
+                document.getElementById("userDetails").innerHTML = `<p>${data.message}</p>`;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            document.getElementById("userDetails").innerHTML = `<p>Error fetching user details. Please try again.</p>`;
+        });
+});
+
+function editProfile(userId) {
+    // Get user details from the HTML content
+    const name = document.getElementById("userName").innerText;
+    const phone = document.getElementById("userPhone").innerText;
+    const address = document.getElementById("userAddress").innerText;
+    const age = document.getElementById("userAge").innerText;
+    const aadhaar = document.getElementById("userAadhaar").innerText;
+
+    document.getElementById("userDetails").innerHTML = `
+        <div class="edit-profile-form">
+            <label for="editName">Name:</label>
+            <input type="text" id="editName" value="${name}">
+            <label for="editPhone">Phone:</label>
+            <input type="text" id="editPhone" value="${phone}">
+            <label for="editAddress">Address:</label>
+            <input type="text" id="editAddress" value="${address}">
+            <label for="editAge">Age:</label>
+            <input type="text" id="editAge" value="${age}">
+            <label for="editAadhaar">Aadhaar Number:</label>
+            <input type="text" id="editAadhaar" value="${aadhaar}">
+            <button class="save-changes-btn" onclick="saveProfile('${userId}')">Save Changes</button>
+        </div>
+        <button class="back-btn" onclick="window.location.href='viewUser.html'">Back</button>
+    `;
+}
+
+function saveProfile(userId) {
+    // Collect new data from the input fields
+    const name = document.getElementById("editName").value;
+    const phone = document.getElementById("editPhone").value;
+    const address = document.getElementById("editAddress").value;
+    const age = document.getElementById("editAge").value;
+    const aadhaar = document.getElementById("editAadhaar").value;
+
+    fetch('editUserProfile.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: `userId=${userId}&name=${name}&phone=${phone}&address=${address}&age=${age}&aadhaar=${aadhaar}`
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Profile updated successfully');
+            window.location.href = 'viewUser.html'; // Redirect to the user details page after saving
+        } else {
+            alert(data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error updating profile.');
+    });
+}
+
+function deleteProfile(userId) {
+    const confirmDelete = confirm("Are you sure you want to delete this user?");
+    if (confirmDelete) {
+        fetch(`deleteUser.php?userId=${userId}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('User deleted successfully');
+                    window.location.href = 'adminDashboard.html'; // Redirect to the admin dashboard after deletion
+                } else {
+                    alert(data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error deleting user.');
+            });
+    }
+}
+
+    </script>
+    
+
+</body>
+</html>

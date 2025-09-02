@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dairy Management System - Start</title>
+   <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fullscreen Layout */
+html, body {
+    height: 100%;
+    width: 100%;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center;     /* Centers vertically */
+    overflow: hidden;
+    position: relative;
+    background-color: #000;
+}
+
+/* Background Animation */
+.background-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    animation: changeBackground 10s infinite;
+}
+
+/* Container for Quote and Button */
+.container {
+    text-align: center;
+    color: white;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;  /* Stack items vertically */
+    justify-content: center; /* Center content vertically */
+    align-items: center;     /* Center content horizontally */
+}
+
+/* Quote Container */
+/* Quote Container */
+.quote-container {
+    font-size: 26px;             /* Larger font size for better readability */
+    font-weight: 600;            /* Bold, but not too heavy */
+    line-height: 1.5;            /* Adjust line height for better text spacing */
+    text-align: center;          /* Center align the text */
+    color: #fff;                 /* White text color for readability */
+    background: rgba(0, 0, 0, 0.7);  /* Semi-transparent black background */
+    padding: 30px 40px;          /* Add padding for spacing around the text */
+    border-radius: 20px;         /* Rounded corners for a softer look */
+    max-width: 80%;              /* Restrict the width of the quote for readability */
+    margin: 0 auto;              /* Center the quote block horizontally */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); /* Soft shadow for depth */
+    text-transform: italic;      /* Italic text style for the quote */
+    transition: all 0.3s ease-in-out; /* Smooth transition for hover effect */
+}
+
+/* Hover Effect (for interactivity) */
+.quote-container:hover {
+    transform: scale(1.05); /* Slight scale effect on hover */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7); /* Increase shadow depth */
+    background: rgba(0, 0, 0, 0.9); /* Darken the background when hovering */
+}
+
+/* Quote Text */
+.quote {
+    font-family: "Georgia", serif; /* Elegant font family for quotes */
+    font-size: inherit;             /* Inherit font size from the parent */
+    font-style: italic;             /* Italicized text to match the quote's feel */
+    font-weight: 600;               /* Medium weight for contrast */
+    color: #fff;                   /* White text color for readability */
+    line-height: 1.6;               /* Adjust line height for text spacing */
+}
+
+/* Add quotation marks around the quote */
+.quote-container:hover::before,
+.quote-container:hover::after {
+    content: "“";                  /* Opening quote mark */
+    font-size: 60px;                /* Large opening quote mark */
+    color: #00eeff;                 /* Cyan color for a unique touch */
+    position: absolute;             /* Positioning the quote mark */
+}
+
+.quote-container:hover::before {
+    top: 10px;                      /* Adjust position from top */
+    left: 10px;                     /* Adjust position from left */
+}
+
+.quote-container:hover::after {
+    content: "”";                  /* Closing quote mark */
+    font-size: 60px;                /* Large closing quote mark */
+    color: #00eeff;                 /* Cyan color for a unique touch */
+    bottom: 10px;                   /* Adjust position from bottom */
+    right: 10px;                    /* Adjust position from right */
+}
+
+
+/* Start Button */
+/* Start Button */
+.start-button {
+    padding: 15px 40px;          /* Increased padding for a more prominent button */
+    font-size: 20px;             /* Larger font size */
+    font-weight: bold;           /* Bold text */
+    background-color: #00eeff;   /* Bright cyan background */
+    color: #ffffff;              /* White text */
+    border: 2px solid #00eeff;   /* Matching border to the background */
+    border-radius: 50px;         /* Rounded corners */
+    cursor: pointer;            /* Pointer cursor on hover */
+    text-transform: uppercase;   /* Uppercase text */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);  /* Subtle shadow for depth */
+    transition: all 0.3s ease;   /* Smooth transition for hover and focus states */
+}
+
+/* Hover Effect */
+.start-button:hover {
+    background-color: #0099cc;   /* Darker cyan when hovering */
+    border-color: #0099cc;       /* Darker border color */
+    transform: translateY(-3px); /* Slight lift on hover */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* Stronger shadow for the "lift" effect */
+}
+
+/* Focus Effect (on click or keyboard focus) */
+.start-button:focus {
+    outline: none;               /* Remove default focus outline */
+    box-shadow: 0 0 0 4px rgba(0, 255, 255, 0.5); /* Highlight button with a soft cyan glow */
+}
+
+/* Active Effect (while button is being clicked) */
+.start-button:active {
+    transform: translateY(1px);  /* Button presses down slightly */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Lighter shadow to simulate pressing */
+}
+
+
+/* Background Animation */
+@keyframes changeBackground {
+    0% {
+        background-image: url('bg1.jpg');
+    }
+    33% {
+        background-image: url('bg2.jpg');
+    }
+    66% {
+        background-image: url('bg3.jpg');
+    }
+    100% {
+        background-image: url('bg1.jpg');
+    }
+}
+</style>
+</head>
+<body>
+    <div id="background" class="background-container"></div>
+
+    <!-- Main Content Wrapper -->
+    <div class="container">
+        <div class="quote-container">
+            <p class="quote">Every drop of milk tells a story of care, passion, and tradition.</p>
+        </div>
+        
+        <button id="startButton" class="start-button">Start</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

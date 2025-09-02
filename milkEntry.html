@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dairy Management - Milk Details & Bill</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Fullscreen Layout */
+        html, body {
+            height: 100%;
+            width: 100%;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            position: relative;
+            background-color: #000;
+        }
+
+        /* Background Animation */
+        .background-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            animation: changeBackground 10s infinite;
+            z-index: 0;
+        }
+
+        @keyframes changeBackground {
+            0% {
+                background-image: url('bg1.jpg');
+            }
+            33% {
+                background-image: url('bg2.jpg');
+            }
+            66% {
+                background-image: url('bg3.jpg');
+            }
+            100% {
+                background-image: url('bg1.jpg');
+            }
+        }
+
+        /* Back Button Style */
+        #back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 2; /* Ensure it's on top of other elements */
+        }
+
+        #back-button button {
+            padding: 10px 20px;
+            font-size: 16px;
+            color: white;
+            background-color: #00aaff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #back-button button:hover {
+            background-color: #0088cc;
+        }
+
+        /* Form Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: white;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        /* Bill Container */
+        .bill-container {
+            position: relative;
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        /* Form Fields */
+        .registration-form label {
+            margin: 10px 0;
+            color: #fff;
+            font-weight: bold;
+            font-size: 16px;
+            display: block;
+        }
+
+        .registration-form input, .registration-form select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #00eeff;
+            border-radius: 5px;
+            font-size: 16px;
+            background-color: transparent;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .registration-form input:focus, .registration-form select:focus {
+            outline: none;
+            border-color: #00ccff;
+        }
+
+        /* Submit Button */
+        .submit-button {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            background-color: #00eeff;
+            color: white;
+            border: 2px solid #00eeff;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .submit-button:hover {
+            background-color: #0099cc;
+            border-color: #0099cc;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Bill Table */
+        table {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        table th, table td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        .bill-total {
+            margin-top: 20px;
+        }
+
+        /* Bill Actions Buttons */
+        #save-print-options button {
+            padding: 12px 25px;
+            font-size: 16px;
+            color: white;
+            background-color: #00aaff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        #save-print-options button:hover {
+            background-color: #0088cc;
+        }
+
+        /* Generate New Bill Button */
+        .generate-new button {
+            padding: 10px 20px;
+            font-size: 16px;
+            color: white;
+            background-color: #00aaff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .generate-new button:hover {
+            background-color: #0088cc;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <a href="adminDashboard.html" id="back-button">
+        <button>Back to Dashboard</button>
+    </a>
+
+    <div class="background-container"></div>
+
+    <!-- Milk Details Form -->
+    <div class="container">
+        <h2>Dairy Management - Milk Details Entry</h2>
+        <form id="registration-form" class="registration-form">
+            <label for="user-id">User ID:</label>
+            <input type="text" id="user-id" name="user-id" required placeholder="Enter your user ID">
+
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" required placeholder="Enter your full name">
+
+            <label for="milk-litres">Milk Litres (in Litre):</label>
+            <input type="number" id="milk-litres" name="milk-litres" step="0.1" required placeholder="Enter milk litres" min="0.1">
+
+            <label for="animal-type">Type of Animal:</label>
+            <select id="animal-type" name="animal-type" required>
+                <option value="">Select Animal Type</option>
+                <option value="cow">Cow</option>
+                <option value="buffalo">Buffalo</option>
+            </select>
+
+            <label for="snf">SNF (Solid-Not-Fat) in Percentage:</label>
+            <input type="number" id="snf" name="snf" step="0.1" min="0.1" required placeholder="Enter SNF percentage (min 0.1)">
+
+            <label for="fat">Fat in Percentage:</label>
+            <input type="number" id="fat" name="fat" step="0.1" min="0.1" required placeholder="Enter fat percentage (min 0.1)">
+
+            <label for="date">Date:</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="time">Time:</label>
+            <select id="time" name="time" required>
+                <option value="morning">Morning</option>
+                <option value="evening">Evening</option>
+            </select>
+
+            <button type="button" class="submit-button" onclick="generateBill()">SAVE</button>
+        </form>
+    </div>
+
+    <!-- Bill Section -->
+    <div id="bill-section" class="bill-container" style="display: none;">
+        <div class="bill-header">
+            <h2>Dairy Management</h2>
+            <p>Milk Collection Receipt</p>
+        </div>
+        <div class="bill-details">
+            <table>
+                <tr>
+                    <th>User ID:</th>
+                    <td id="bill-user-id"></td>
+                </tr>
+                <tr>
+                    <th>Full Name:</th>
+                    <td id="bill-name"></td>
+                </tr>
+                <tr>
+                    <th>Milk Litres:</th>
+                    <td id="bill-milk-litres"></td>
+                </tr>
+                <tr>
+                    <th>Animal Type:</th>
+                    <td id="bill-animal-type"></td>
+                </tr>
+                <tr>
+                    <th>SNF (%):</th>
+                    <td id="bill-snf"></td>
+                </tr>
+                <tr>
+                    <th>Fat (%):</th>
+                    <td id="bill-fat"></td>
+                </tr>
+                <tr>
+                    <th>Date:</th>
+                    <td id="bill-date"></td>
+                </tr>
+                <tr>
+                    <th>Time:</th>
+                    <td id="bill-time"></td>
+                </tr>
+            </table>
+        </div>
+        <div class="bill-total">
+            <p>Total Amount: ₹<span id="bill-total-amount">0</span></p>
+        </div>
+        <div id="save-print-options" style="display: none;">
+            <button onclick="saveBill()">Save Bill</button>
+           <!-- <button onclick="displayPrintMessage()">Print Bill</button> -->
+        </div>
+        <div class="generate-new">
+            <button onclick="resetForm()">Generate New Bill</button>
+        </div>
+    </div>
+
+    <script>
+        function displayPrintMessage() {
+            alert('No external device connected to print bill');
+        }
+        function generateBill() {
+    const userId = document.getElementById('user-id').value;
+    const name = document.getElementById('name').value;
+    const milkLitres = parseFloat(document.getElementById('milk-litres').value);
+    const animalType = document.getElementById('animal-type').value;
+    const snf = document.getElementById('snf').value;
+    const fat = document.getElementById('fat').value;
+    const date = document.getElementById('date').value;
+    const time = document.getElementById('time').value;
+
+    // Combine date and time
+    const dateTime = `${date} ${time === 'morning' ? '08:00:00' : '18:00:00'}`;
+
+    // Constants for price adjustment
+    const basePricePerLiter = 29.7; // ₹29.7 per liter
+    const snfRate = 2; // ₹2 per % of SNF
+    const fatRate = 10; // ₹10 per % of Fat
+
+    // Calculate the adjustment factor for SNF and Fat
+    const adjustmentFactor = 1 + (snf / 100 * snfRate) + (fat / 100 * fatRate);
+
+    // Calculate total amount
+    const totalAmount = milkLitres * (basePricePerLiter * adjustmentFactor);
+
+    // Display bill details
+    document.getElementById('bill-user-id').textContent = userId;
+    document.getElementById('bill-name').textContent = name;
+    document.getElementById('bill-milk-litres').textContent = milkLitres;
+    document.getElementById('bill-animal-type').textContent = animalType;
+    document.getElementById('bill-snf').textContent = snf;
+    document.getElementById('bill-fat').textContent = fat;
+    document.getElementById('bill-date').textContent = date;
+    document.getElementById('bill-time').textContent = time;
+    document.getElementById('bill-total-amount').textContent = totalAmount.toFixed(2);
+
+    // Show bill section
+    document.getElementById('bill-section').style.display = 'block';
+    document.getElementById('save-print-options').style.display = 'block';
+}
+
+        // Reset the form and hide the bill section
+        function resetForm() {
+            document.getElementById('registration-form').reset();
+            document.getElementById('bill-section').style.display = 'none';
+            document.getElementById('save-print-options').style.display = 'none';
+        }
+
+        function saveBill() {
+    const formData = {
+        userId: document.getElementById('user-id').value,
+        name: document.getElementById('name').value,
+        milkLitres: parseFloat(document.getElementById('milk-litres').value),
+        animalType: document.getElementById('animal-type').value,
+        snf: document.getElementById('snf').value,
+        fat: document.getElementById('fat').value,
+        dateTime: `${document.getElementById('date').value} ${
+            document.getElementById('time').value === 'morning' ? '08:00:00' : '18:00:00'
+        }`,
+        totalAmount: parseFloat(document.getElementById('bill-total-amount').textContent),
+    };
+
+    fetch('save_bill.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+    })
+        .then((response) => response.json())
+        .then((data) => {
+            if (data.status === 'success') {
+                alert('Bill saved successfully!');
+            } else {
+                alert(`Failed to save bill: ${data.message}`);
+            }
+        })
+        .catch((error) => {
+            console.error('Error saving bill:', error);
+            alert('Failed to save bill!');
+        });
+}
+    </script>
+</body>
+</html>

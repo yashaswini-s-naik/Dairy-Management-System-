@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milk Collection Report</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+    
+        /* Full-Screen Layout */
+        html, body {
+            height: 100%;
+            width: 100%;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            background-color: #000;
+        }
+    
+        /* Background Animation */
+        .background-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            animation: changeBackground 10s infinite;
+            transition: background 0.3s ease-in-out;
+        }
+    
+        /* Main Container */
+        #report-container {
+            text-align: center;
+            color: white;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 1;
+            transition: opacity 0.5s ease-out;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+    
+        /* Title Styling */
+        h2 {
+            font-size: 28px;
+            color: #fff;
+            margin-bottom: 30px;
+        }
+    
+        /* Form Styling */
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            max-width: 400px;
+            width: 100%;
+        }
+    
+        form label {
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+    
+        form input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #00eeff;
+            border-radius: 25px;
+            font-size: 16px;
+            color: #333;
+            background-color: #f9f9f9;
+            transition: border-color 0.3s ease;
+        }
+    
+        form input:focus {
+            border-color: #00eeff;
+            outline: none;
+        }
+    
+        form button {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            background-color: #00eeff;
+            color: white;
+            border: 2px solid #00eeff;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+    
+        /* Hover Effect for Buttons */
+        form button:hover {
+            background-color: #0099cc;
+            border-color: #0099cc;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+    
+        /* Results Section */
+        #report-result {
+            margin-top: 30px;
+            display: none;
+        }
+    
+        #report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+    
+        #report-table th, #report-table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+    
+        #report-table th {
+            background-color: #f8f9fa;
+            color: #007BFF;
+        }
+    
+        #report-table tbody tr:nth-child(even) {
+            background-color: #9a3131;
+        }
+    
+        #report-table tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+    
+        /* Grand Total Styling */
+        #grand-total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #28a745;
+            margin-top: 20px;
+        }
+    
+        /* Error Messages */
+        .alert {
+            color: red;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    
+        /* Background Animation */
+        @keyframes changeBackground {
+            0% {
+                background-image: url('bg1.jpg');
+            }
+            33% {
+                background-image: url('bg2.jpg');
+            }
+            66% {
+                background-image: url('bg3.jpg');
+            }
+            100% {
+                background-image: url('bg1.jpg');
+            }
+        }
+         /* Back Button Style */
+         #back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 2; /* Ensure it's on top of other elements */
+        }
+
+        #back-button button {
+            padding: 10px 20px;
+            font-size: 16px;
+            color: white;
+            background-color: #00aaff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #back-button button:hover {
+            background-color: #0088cc;
+        }
+    </style>
+    
+</head>
+<body>
+    <a href="adminDashboard.html" id="back-button">
+        <button>Back to Dashboard</button>
+    </a>
+    <div class="background-container"></div>
+
+    <div id="report-container">
+        <h2>Milk Collection Report</h2>
+        <form id="report-form">
+            <label for="user-id">User ID:</label>
+            <input type="text" id="user-id" required>
+
+            <button type="button" onclick="viewReport()">View Report</button>
+        </form>
+
+        <div id="report-result">
+            <h3>Report Details</h3>
+            <table id="report-table" border="1">
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Milk Collected (Litres)</th>
+                        <th>Total Amount (₹)</th>
+                    </tr>
+                </thead>
+                <tbody id="report-table-body">
+                </tbody>
+            </table>
+            <p><strong>Total Amount:</strong> ₹<span id="grand-total">0.00</span></p>
+        </div>
+    </div>
+
+    <script>
+       function viewReport() {
+    const userId = document.getElementById('user-id').value;
+
+    if (!userId) {
+        alert("Please enter a User ID!");
+        return;
+    }
+
+    // Sending GET request to PHP backend to fetch report
+    fetch(`get_report.php?user_id=${userId}`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok ' + response.statusText);
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.error) {
+                alert(data.error);
+                return;
+            }
+
+            let reportRows = '';
+            let totalAmount = 0;
+
+            data.data.forEach(record => {
+                reportRows += `
+                    <tr>
+                        <td>${record.date_time}</td>
+                        <td>${record.milk_litres}</td>
+                        <td>₹${parseFloat(record.total_amount).toFixed(2)}</td>
+                    </tr>
+                `;
+                totalAmount += parseFloat(record.total_amount);
+            });
+
+            document.getElementById('report-table-body').innerHTML = reportRows;
+            document.getElementById('grand-total').textContent = totalAmount.toFixed(2);
+            document.getElementById('report-result').style.display = 'block';
+        })
+        .catch(error => {
+            console.error('Error fetching report:', error);
+            alert('Failed to fetch report. Please try again later.');
+        });
+}
+
+    </script>
+</body>
+</html>

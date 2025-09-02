@@ -1,0 +1,110 @@
+
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fullscreen Layout */
+html, body {
+    height: 100%;
+    width: 100%;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Ensures no unwanted scrollbars */
+    background-color: #f0f0f0; /* Light background color */
+}
+
+/* Background Container Styling (For Image or Color) */
+#background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-image: url('bg1.jpg'); /* Your background image */
+    background-size: cover;
+    background-position: center;
+    z-index: -1; /* Ensure background stays behind content */
+}
+
+/* Container for Form or Content */
+.container {
+    width: 100%;
+    max-width: 600px;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center; /* Center the text */
+}
+
+/* Quote Styling */
+.quote-container {
+    margin-bottom: 20px;
+}
+
+.quote {
+    font-size: 18px;
+    font-weight: 300;
+    color: #333;
+}
+
+/* Form Elements */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Form Input Fields */
+input, textarea {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* Ensure inputs take full width */
+input[type="password"], input[type="text"], input[type="email"], input[type="tel"], textarea, input[type="date"] {
+    width: 100%;
+}
+
+textarea {
+    height: 80px;
+    resize: vertical;
+}
+
+/* Submit Button Styling */
+.submit-button {
+    padding: 10px 20px;
+    font-size: 18px;
+    background-color: #28a745;
+    color: rgb(222, 35, 35);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.submit-button:hover {
+    background-color: #218838;
+}
+
+.submit-button:active {
+    background-color: #1e7e34;
+}
+
+/* Ensure body content is centered */
+.container {
+    text-align: center;
+}
